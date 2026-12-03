@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4 - 2026-12-03
+
+### Fixed
+
+- Infer the repository from an `origin` remote on `ssh.bitbucket.org`. Bitbucket moved Git over SSH to that host, and atlas rejected those remotes with "invalid remote URL format".
+- Use `ssh.bitbucket.org` for the fork remote that `pr checkout` and `pr diff` add, and for `snippet clone --protocol ssh`. `bitbucket.org` refuses SSH from 2026-12-10.
+
 ## 0.2.3 - 2026-11-26
 
 ### Added

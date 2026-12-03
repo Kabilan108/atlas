@@ -17,8 +17,12 @@ var (
 	ErrInvalidRemoteURL   = errors.New("invalid remote URL format")
 )
 
+// SSHHost is Bitbucket Cloud's Git-over-SSH host. bitbucket.org no longer
+// accepts SSH from 2026-12-10 and serves only HTTPS.
+const SSHHost = "ssh.bitbucket.org"
+
 var (
-	sshPattern   = regexp.MustCompile(`^git@bitbucket\.org:([^/]+)/([^/]+?)(?:\.git)?$`)
+	sshPattern   = regexp.MustCompile(`^git@(?:ssh\.)?bitbucket\.org:([^/]+)/([^/]+?)(?:\.git)?$`)
 	httpsPattern = regexp.MustCompile(`^https://(?:[^@]+@)?bitbucket\.org/([^/]+)/([^/]+?)(?:\.git)?$`)
 )
 
@@ -34,6 +38,11 @@ func InferRepository() (workspace string, repo string, err error) {
 	}
 
 	return ParseRemoteURL(url)
+}
+
+// SSHURL is the SSH clone URL for a "workspace/repo" full name.
+func SSHURL(fullName string) string {
+	return "git@" + SSHHost + ":" + fullName + ".git"
 }
 
 func ParseRemoteURL(url string) (workspace string, repo string, err error) {

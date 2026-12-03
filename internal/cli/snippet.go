@@ -16,6 +16,7 @@ import (
 
 	"github.com/kabilan108/atlas/internal/bitbucket"
 	"github.com/kabilan108/atlas/internal/config"
+	"github.com/kabilan108/atlas/internal/git"
 	snippetops "github.com/kabilan108/atlas/internal/ops/snippet"
 	"github.com/kabilan108/atlas/internal/output"
 	"github.com/spf13/cobra"
@@ -515,7 +516,7 @@ func selectSnippet(ctx context.Context, client *bitbucket.Client, workspace stri
 func snippetCloneURL(ref snippetRef, protocol string) (string, error) {
 	switch protocol {
 	case "ssh":
-		return fmt.Sprintf("git@bitbucket.org:snippets/%s/%s.git", ref.Workspace, ref.ID), nil
+		return git.SSHURL("snippets/" + ref.Workspace + "/" + ref.ID), nil
 	case "https":
 		return fmt.Sprintf("https://bitbucket.org/snippets/%s/%s.git", ref.Workspace, ref.ID), nil
 	default:

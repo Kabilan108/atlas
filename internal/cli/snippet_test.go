@@ -101,7 +101,7 @@ func TestSnippetCloneURL(t *testing.T) {
 	}{
 		{
 			protocol: "ssh",
-			want:     "git@bitbucket.org:snippets/team/abc123.git",
+			want:     "git@ssh.bitbucket.org:snippets/team/abc123.git",
 		},
 		{
 			protocol: "https",

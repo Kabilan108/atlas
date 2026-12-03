@@ -72,3 +72,32 @@ func TestInferRepositoryFollowsRelativeGitdirWithoutCommondir(t *testing.T) {
 		t.Fatalf("InferRepository() = %q, %q, %v", workspace, repo, err)
 	}
 }
+
+func TestParseRemoteURL(t *testing.T) {
+	tests := []struct {
+		url       string
+		workspace string
+		repo      string
+		err       error
+	}{
+		{url: "git@ssh.bitbucket.org:acme/widgets.git", workspace: "acme", repo: "widgets"},
+		{url: "git@bitbucket.org:acme/widgets.git", workspace: "acme", repo: "widgets"},
+		{url: "git@ssh.bitbucket.org:acme/widgets", workspace: "acme", repo: "widgets"},
+		{url: "https://user@bitbucket.org/acme/widgets.git", workspace: "acme", repo: "widgets"},
+		{url: "git@ssh.bitbucket.org:widgets.git", err: ErrInvalidRemoteURL},
+		{url: "git@github.com:acme/widgets.git", err: ErrNotBitbucketRemote},
+	}
+	for _, tt := range tests {
+		workspace, repo, err := ParseRemoteURL(tt.url)
+		if err != tt.err || workspace != tt.workspace || repo != tt.repo {
+			t.Errorf("ParseRemoteURL(%q) = %q, %q, %v; want %q, %q, %v",
+				tt.url, workspace, repo, err, tt.workspace, tt.repo, tt.err)
+		}
+	}
+}
+
+func TestSSHURL(t *testing.T) {
+	if got, want := SSHURL("acme/widgets"), "git@ssh.bitbucket.org:acme/widgets.git"; got != want {
+		t.Errorf("SSHURL = %q, want %q", got, want)
+	}
+}

@@ -108,7 +108,7 @@ func runPRCheckout(cmd *cobra.Command, args []string) error {
 	if pr.Source.Repository.FullName != "" && pr.Source.Repository.FullName != pr.Destination.Repository.FullName {
 		remote = strings.Split(pr.Source.Repository.FullName, "/")[0]
 		if !git.RemoteExists(remote) {
-			if err := git.AddRemote(remote, "git@bitbucket.org:"+pr.Source.Repository.FullName+".git"); err != nil {
+			if err := git.AddRemote(remote, git.SSHURL(pr.Source.Repository.FullName)); err != nil {
 				return err
 			}
 		}
